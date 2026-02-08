@@ -10,12 +10,14 @@
 <body>
     <div class="container">
 <h1>Url Shrinker</h1>
-<form action="" method="POST" class="my-4 form-inline">
+<form action="/shortUrls" method="POST" class="my-4 form-inline">
     <div class="container">
-    <label   for="fullurl" class="sr-only mb-4" >URL</label>
-    <input placeholder="url" required  type="url" name="fullurl" id="fullurl" class="form-control  col mr-1 mb-4">
+    <label   for="fullurl" class="sr-only mb-1" >URL</label>
+    <input placeholder="url" required  type="url" name="fullurl" id="fullurl" class="form-control   mr-1 mb-4">
     <button class="btn btn-success" type="submit" >Shrink</button>
-    <table class="table table-stripped table-responsive">  
+    <div class="table-responsive mt-5">
+
+    <table class="table table-stripped table-responsive table-bordered w-100 mb-2">  
         <thead>
             <tr>
                 <th>
@@ -30,11 +32,15 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td><a href="https://google.com">google</a></td>
-                <td><a href="/123456"> 123456</a></td>
-                <td>10</td>
+            <% shortUrls.forEach(shorturls => { %>
+<tr>
+                <td class="text-break"><a  href="<%=shorturls.full %>"><%=shorturls.full %>"></a></td>
+                <td><a href="<%= shorturls.short%>"> <%= shorturls.short%>"</a></td>
+                <td><%= shorturls.clicks%></td>
             </tr>
+                
+            <% }); %>
+            
         </tbody>
     </table>
 </form>
